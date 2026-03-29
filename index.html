@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelKit — Free Image Tools for India | Compress, Resize, Convert</title>
+  <meta name="description" content="Free online image tools for India. Compress photos for government forms, resize to 20KB/50KB/100KB, create passport photos, convert formats. No signup, no watermark, works on mobile." />
+  <meta name="keywords" content="image compressor india, resize image online free, compress photo government form, passport photo india, image tools hindi" />
+  <link rel="canonical" href="https://pixelkit.netlify.app" />
+  <meta property="og:title" content="PixelKit — Free Image Tools for India" />
+  <meta property="og:description" content="Compress, resize and convert images free. Made for India — works on any mobile browser." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PixelKit",
+    "url": "https://pixelkit.netlify.app",
+    "description": "Free image tools for India",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://pixelkit.netlify.app/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06060a;
+      --surface: #0f0f16;
+      --card: #141420;
+      --card-hover: #1a1a2a;
+      --border: #22223a;
+      --border-hover: #3a3a5a;
+      --accent: #ff6b35;
+      --accent2: #ffb347;
+      --accent-glow: rgba(255,107,53,0.15);
+      --text: #eeeef5;
+      --muted: #7777aa;
+      --faint: #33334a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #ff6b3540, transparent 70%);
+      top: -200px; left: -200px;
+      animation: drift1 18s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #ffb34730, transparent 70%);
+      bottom: -100px; right: -150px;
+      animation: drift2 22s ease-in-out infinite;
+    }
+    @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+    @keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-60px)} }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(6,6,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .logo-dot { color: var(--accent); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-right a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-right a:hover { color: var(--text); }
+    .nav-badge {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(255,107,53,0.25);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.9rem 1rem 0.9rem 3rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--faint);
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    /* ── TOOL GRID ── */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .tool-card:hover {
+      border-color: var(--border-hover);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .tool-card:hover::before { opacity: 1; }
+
+    .tool-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+    .tool-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .tool-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .tool-arrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 0.3rem;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .tool-card:hover .tool-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+    .tool-hot {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      font-family: 'Syne', sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* ── FEATURED BANNER ── */
+    .featured-banner {
+      background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,179,71,0.08));
+      border: 1px solid rgba(255,107,53,0.25);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .featured-text h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .featured-text p { color: var(--muted); font-size: 0.88rem; }
+    .featured-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .featured-btn:hover { opacity: 0.85; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── WHY SECTION ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .why-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .why-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .why-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { color: var(--muted); font-size: 0.78rem; width: 100%; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0.8rem 1rem; }
+      .nav-right a:not(:last-child) { display: none; }
+      .hero { padding: 3rem 1rem 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">Pixel<span class="logo-dot">Kit</span></a>
+  <div class="nav-right">
+    <a href="#compress">Compress</a>
+    <a href="#resize">Resize</a>
+    <a href="#convert">Convert</a>
+    <span class="nav-badge">Free</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Made for India 🇮🇳</div>
+  <h1>Image Tools that<br/><span class="grad">Actually Work</span></h1>
+  <p class="hero-sub">Compress photos for government forms, resize to exact KB, create passport photos — all free, no signup, works on any mobile.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Free Tools</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0₹</div>
+      <div class="stat-label">Forever Free</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Private & Secure</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" id="searchInput" type="text" placeholder="Search tools... e.g. 'compress', 'passport', 'resize'" />
+</div>
+
+<!-- FEATURED -->
+<div class="section">
+  <div class="featured-banner">
+    <div class="featured-text">
+      <h3>🔥 Most Used — Compress for Government Forms</h3>
+      <p>Compress your photo to 20KB, 50KB or 100KB for SSC, UPSC, bank job portals. Instant, free.</p>
+    </div>
+    <a href="/compress-photo-for-government-form" class="featured-btn">Open Tool →</a>
+  </div>
+
+  <!-- COMPRESS TOOLS -->
+  <div class="section-header" id="compress">
+    <div class="section-title">Compress by Size</div>
+    <span class="section-count">5 tools</span>
+  </div>
+  <div class="tool-grid" id="toolGrid">
+
+    <a href="/resize-image-to-20kb" class="tool-card" data-tags="compress resize 20kb government form ssc upsc">
+      <div class="tool-hot">Popular</div>
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">Resize to 20KB</div>
+      <div class="tool-desc">For SSC, UPSC, bank forms that need photos under 20KB.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/resize-image-to-50kb" class="tool-card" data-tags="compress resize 50kb government form ssc upsc whatsapp">
+      <div class="tool-hot">Popular</div>
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">Resize to 50KB</div>
+      <div class="tool-desc">Most common requirement. Works for most govt portals and WhatsApp.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/resize-image-to-100kb" class="tool-card" data-tags="compress resize 100kb job portal naukri">
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">Resize to 100KB</div>
+      <div class="tool-desc">For Naukri, LinkedIn, job applications and email attachments.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/resize-image-to-200kb" class="tool-card" data-tags="compress resize 200kb linkedin profile">
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">Resize to 200KB</div>
+      <div class="tool-desc">For LinkedIn profile photos, college forms, and document uploads.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/resize-image-to-500kb" class="tool-card" data-tags="compress resize 500kb website upload">
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">Resize to 500KB</div>
+      <div class="tool-desc">For website uploads, email, and portals with 500KB limit.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+  </div>
+
+  <!-- PLATFORM TOOLS -->
+  <div class="section-header" style="margin-top:3rem" id="resize">
+    <div class="section-title">Compress for Platforms</div>
+    <span class="section-count">3 tools</span>
+  </div>
+  <div class="tool-grid">
+
+    <a href="/compress-image-for-whatsapp" class="tool-card" data-tags="whatsapp compress photo send faster">
+      <div class="tool-hot">Hot</div>
+      <div class="tool-icon">💬</div>
+      <div class="tool-name">Compress for WhatsApp</div>
+      <div class="tool-desc">Send high-quality photos on WhatsApp without auto-compression.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/compress-image-for-instagram" class="tool-card" data-tags="instagram compress photo quality reel">
+      <div class="tool-icon">📸</div>
+      <div class="tool-name">Compress for Instagram</div>
+      <div class="tool-desc">Optimize photos for Instagram without losing sharpness or detail.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/compress-image-below-1mb" class="tool-card" data-tags="compress 1mb email attachment website">
+      <div class="tool-icon">📎</div>
+      <div class="tool-name">Compress Below 1MB</div>
+      <div class="tool-desc">For email attachments, websites and forms with 1MB size limits.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+  </div>
+
+  <!-- DOCUMENT TOOLS -->
+  <div class="section-header" style="margin-top:3rem" id="convert">
+    <div class="section-title">Document & ID Photo Tools</div>
+    <span class="section-count">2 tools</span>
+  </div>
+  <div class="tool-grid">
+
+    <a href="/passport-photo-resize-india" class="tool-card" data-tags="passport photo india 35x45 aadhaar pan visa">
+      <div class="tool-hot">New</div>
+      <div class="tool-icon">🪪</div>
+      <div class="tool-name">Passport Photo Resize India</div>
+      <div class="tool-desc">Resize to Indian standard 35x45mm for Passport Seva, Aadhaar, PAN, visa.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+    <a href="/compress-photo-for-government-form" class="tool-card" data-tags="government form ssc upsc railway bank compress">
+      <div class="tool-icon">📋</div>
+      <div class="tool-name">Compress for Govt Form</div>
+      <div class="tool-desc">Works for all Indian portals — SSC, UPSC, Railways, State PSC, Banks.</div>
+      <div class="tool-arrow">Open →</div>
+    </a>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHY PIXELKIT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">Why PixelKit?</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">100% Private</div>
+      <div class="why-desc">Your images are processed in your browser. Nothing is uploaded to any server. Your photos stay on your phone.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <div class="why-title">Works on Any Mobile</div>
+      <div class="why-desc">Built specifically for Indian mobile users. Works on Chrome Android, Safari iPhone, even on slow 4G.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Exact Size Control</div>
+      <div class="why-desc">Set any KB target. No guessing. Tool auto-compresses to hit exactly the size you need.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🆓</div>
+      <div class="why-title">Always Free</div>
+      <div class="why-desc">No watermarks, no daily limits, no credit card needed. Free forever for everyone in India.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Pixel<span style="color:var(--accent)">Kit</span></div>
+  <div class="footer-links">
+    <a href="/resize-image-to-50kb">Resize 50KB</a>
+    <a href="/compress-image-for-whatsapp">WhatsApp</a>
+    <a href="/passport-photo-resize-india">Passport Photo</a>
+    <a href="/compress-photo-for-government-form">Govt Form</a>
+  </div>
+  <div class="footer-copy">© 2026 PixelKit · Free Image Tools for India · Images never leave your device.</div>
+</footer>
+
+<script>
+  // Search filter
+  const searchInput = document.getElementById('searchInput');
+  const allCards = document.querySelectorAll('.tool-card');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase().trim();
+    allCards.forEach(card => {
+      const tags = (card.dataset.tags || '') + ' ' + card.innerText;
+      card.style.display = (!q || tags.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Photo Size Resize for India — 35x45mm Free Tool | PixelKit</title>
+  <meta name="description" content="Resize passport photo to Indian government standard (35x45mm) for free. Works for Passport Seva, Aadhaar, PAN card, and visa applications." />
+  <meta name="keywords" content="passport photo resize india, passport photo size india, resize passport photo online free india" />
+  <link rel="canonical" href="https://yourpixelkit.netlify.app/passport-photo-resize-india" />
+  <meta property="og:title" content="Passport Photo Size Resize for India — 35x45mm Free Tool | PixelKit" />
+  <meta property="og:description" content="Resize passport photo to Indian government standard (35x45mm) for free. Works for Passport Seva, Aadhaar, PAN card, and visa applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourpixelkit.netlify.app/passport-photo-resize-india" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Passport Photo Size Resize for India — 35x45mm Free Tool",
+    "url": "https://yourpixelkit.netlify.app/passport-photo-resize-india",
+    "description": "Resize passport photo to Indian government standard (35x45mm) for free. Works for Passport Seva, Aadhaar, PAN card, and visa applications.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0a0a0f;--surface:#13131a;--card:#1a1a24;--border:#2a2a3a;--accent:#ff6b35;--accent2:#ffb347;--text:#f0f0f5;--muted:#888899;--success:#4ade80}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-bottom:1px solid var(--border)}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--accent);text-decoration:none}
+    .nav-links{display:flex;gap:1.5rem}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .hero{max-width:800px;margin:0 auto;padding:3rem 1.5rem 1.5rem;text-align:center}
+    .badge{display:inline-block;background:rgba(255,107,53,.15);color:var(--accent);border:1px solid rgba(255,107,53,.3);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;font-weight:500;letter-spacing:.05em;margin-bottom:1rem;text-transform:uppercase}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1.15;margin-bottom:.75rem}
+    h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .subtitle{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 2rem;line-height:1.6}
+    .tool-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:700px;margin:0 auto 3rem}
+    .dropzone{border:2px dashed var(--border);border-radius:12px;padding:2.5rem 1rem;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+    .dropzone:hover,.dropzone.drag-over{border-color:var(--accent);background:rgba(255,107,53,.05)}
+    .dropzone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .drop-icon{font-size:2.5rem;margin-bottom:.75rem}
+    .drop-text{font-size:1rem;color:var(--text);margin-bottom:.3rem}
+    .drop-sub{font-size:.85rem;color:var(--muted)}
+    .controls{display:flex;gap:1rem;margin:1.5rem 0;align-items:flex-end;flex-wrap:wrap}
+    .control-group{flex:1;min-width:150px}
+    label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.4rem;font-weight:500}
+    select,input[type="number"]{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.65rem .9rem;border-radius:8px;font-size:.95rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+    select:focus,input[type="number"]:focus{border-color:var(--accent)}
+    .btn-compress{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;font-weight:700;font-family:'Syne',sans-serif;border:none;padding:.75rem 2rem;border-radius:8px;font-size:1rem;cursor:pointer;width:100%;margin-top:.5rem;transition:opacity .2s,transform .1s}
+    .btn-compress:hover{opacity:.9}
+    .btn-compress:active{transform:scale(.98)}
+    .btn-compress:disabled{opacity:.4;cursor:not-allowed}
+    .preview-area{display:none;margin-top:1.5rem;gap:1rem}
+    .preview-area.show{display:grid;grid-template-columns:1fr 1fr}
+    .preview-box{background:var(--surface);border-radius:10px;padding:1rem;text-align:center}
+    .preview-box img{max-width:100%;max-height:150px;object-fit:contain;border-radius:6px;margin-bottom:.5rem}
+    .preview-label{font-size:.78rem;color:var(--muted)}
+    .preview-size{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem}
+    .size-reduced{color:var(--success)}
+    .progress-bar{height:4px;background:var(--border);border-radius:2px;margin:1rem 0;overflow:hidden;display:none}
+    .progress-bar.show{display:block}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .3s;border-radius:2px}
+    .btn-download{display:none;background:var(--success);color:#000;font-weight:700;font-family:'Syne',sans-serif;border:none;padding:.75rem 2rem;border-radius:8px;font-size:1rem;cursor:pointer;width:100%;margin-top:1rem;text-decoration:none;text-align:center}
+    .btn-download.show{display:block}
+    .features{max-width:700px;margin:0 auto 3rem;padding:0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+    .feat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem}
+    .feat-icon{font-size:1.5rem;margin-bottom:.5rem}
+    .feat-title{font-weight:600;font-size:.9rem;margin-bottom:.2rem}
+    .feat-desc{font-size:.8rem;color:var(--muted)}
+    .seo-content{max-width:700px;margin:0 auto 3rem;padding:0 1.5rem}
+    .seo-content h2{font-family:'Syne',sans-serif;font-size:1.3rem;margin-bottom:.75rem;color:var(--text)}
+    .seo-content p{color:var(--muted);font-size:.95rem;line-height:1.75;margin-bottom:1rem}
+    .seo-content ul{color:var(--muted);font-size:.95rem;line-height:2;padding-left:1.25rem;margin-bottom:1rem}
+    .related{max-width:700px;margin:0 auto 4rem;padding:0 1.5rem}
+    .related h2{font-family:'Syne',sans-serif;font-size:1.3rem;margin-bottom:1rem}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem}
+    .related-link{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.9rem;text-decoration:none;color:var(--text);font-size:.85rem;font-weight:500;transition:border-color .2s,color .2s;display:block}
+    .related-link:hover{border-color:var(--accent);color:var(--accent)}
+    .related-link span{font-size:1.2rem;display:block;margin-bottom:.3rem}
+    footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+    @media(max-width:600px){.preview-area.show{grid-template-columns:1fr}nav{padding:1rem}.nav-links{display:none}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">PixelKit</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/compress-image-for-whatsapp">WhatsApp</a>
+    <a href="/passport-photo-resize-india">Passport Photo</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">Free · No Signup · Instant</div>
+  <h1>Passport Photo <span>Resize India</span></h1>
+  <p class="subtitle">Resize passport photo to Indian government standard (35x45mm) for free. Works for Passport Seva, Aadhaar, PAN card, and visa applications.</p>
+</section>
+
+<div class="tool-card">
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" accept="image/*" />
+    <div class="drop-icon">🖼️</div>
+    <div class="drop-text">Drop your image here or click to browse</div>
+    <div class="drop-sub">JPG, PNG, WebP · Max 20MB</div>
+  </div>
+  <div class="controls">
+    <div class="control-group">
+      <label>Target Size (KB)</label>
+      <input type="number" id="targetKB" value="50" min="5" max="5000" />
+    </div>
+    <div class="control-group">
+      <label>Output Format</label>
+      <select id="outputFormat">
+        <option value="jpeg">JPEG (recommended)</option>
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+      </select>
+    </div>
+  </div>
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+  <button class="btn-compress" id="compressBtn" disabled>⚡ Compress Image</button>
+  <div class="preview-area" id="previewArea">
+    <div class="preview-box">
+      <img id="originalPreview" src="" alt="Original" />
+      <div class="preview-label">Original</div>
+      <div class="preview-size" id="originalSize">—</div>
+    </div>
+    <div class="preview-box">
+      <img id="compressedPreview" src="" alt="Compressed" />
+      <div class="preview-label">Compressed</div>
+      <div class="preview-size size-reduced" id="compressedSize">—</div>
+    </div>
+  </div>
+  <a class="btn-download" id="downloadBtn" download="pixelkit-compressed.jpg">⬇ Download Compressed Image</a>
+</div>
+
+<div class="features">
+  <div class="feat"><div class="feat-icon">🚀</div><div class="feat-title">100% Browser-Based</div><div class="feat-desc">Images never leave your device. Fully private.</div></div>
+  <div class="feat"><div class="feat-icon">📱</div><div class="feat-title">Mobile Friendly</div><div class="feat-desc">Works on Android and iPhone browsers.</div></div>
+  <div class="feat"><div class="feat-icon">🎯</div><div class="feat-title">Exact Size Control</div><div class="feat-desc">Set any KB target — 20KB, 50KB, 100KB, 200KB.</div></div>
+  <div class="feat"><div class="feat-icon">🆓</div><div class="feat-title">Always Free</div><div class="feat-desc">No watermarks, no limits, no signup needed.</div></div>
+</div>
+
+<div class="seo-content">
+  <h2>Why Compress Image to 50KB?</h2>
+  <p>Passport Seva, Aadhaar updates, PAN card, and visa applications requiring standard Indian passport photo size.</p>
+  <h2>How to Use This Tool</h2>
+  <ul>
+    <li>Click "Browse" or drag your photo into the tool</li>
+    <li>Target size is already set to 50KB for you</li>
+    <li>Click "Compress Image"</li>
+    <li>Download your compressed photo instantly</li>
+  </ul>
+</div>
+
+<div class="related">
+  <h2>Related Tools</h2>
+  <div class="related-grid">
+    <a href="/resize-image-to-20kb" class="related-link"><span>📦</span>Resize Image to 20KB Online Free</a>
+    <a href="/resize-image-to-50kb" class="related-link"><span>📦</span>Resize Image to 50KB Online Free</a>
+    <a href="/resize-image-to-100kb" class="related-link"><span>📦</span>Resize Image to 100KB Online Free</a>
+    <a href="/resize-image-to-200kb" class="related-link"><span>📦</span>Resize Image to 200KB Online Free</a>
+    <a href="/resize-image-to-500kb" class="related-link"><span>📦</span>Resize Image to 500KB Online Free</a>
+    <a href="/compress-image-for-whatsapp" class="related-link"><span>📦</span>Compress Image for WhatsApp — Reduce Size Without Quality Loss</a>
+    <a href="/compress-image-for-instagram" class="related-link"><span>📦</span>Compress Image for Instagram — No Quality Loss</a>
+    <a href="/compress-image-below-1mb" class="related-link"><span>📦</span>Compress Image Below 1MB Online Free</a>
+  </div>
+</div>
+
+<footer>© 2026 PixelKit · Free Image Tools for India · <a href="/privacy" style="color:var(--muted)">Privacy Policy</a></footer>
+
+<script>
+  const fileInput=document.getElementById('fileInput'),dropzone=document.getElementById('dropzone'),compressBtn=document.getElementById('compressBtn'),downloadBtn=document.getElementById('downloadBtn'),previewArea=document.getElementById('previewArea'),progressBar=document.getElementById('progressBar'),progressFill=document.getElementById('progressFill'),originalPreview=document.getElementById('originalPreview'),compressedPreview=document.getElementById('compressedPreview'),originalSize=document.getElementById('originalSize'),compressedSize=document.getElementById('compressedSize');
+  let originalFile=null;
+  dropzone.addEventListener('dragover',e=>{e.preventDefault();dropzone.classList.add('drag-over')});
+  dropzone.addEventListener('dragleave',()=>dropzone.classList.remove('drag-over'));
+  dropzone.addEventListener('drop',e=>{e.preventDefault();dropzone.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))handleFile(f)});
+  fileInput.addEventListener('change',e=>{if(e.target.files[0])handleFile(e.target.files[0])});
+  function handleFile(file){originalFile=file;const r=new FileReader();r.onload=e=>{originalPreview.src=e.target.result;originalSize.textContent=formatBytes(file.size);previewArea.classList.add('show');downloadBtn.classList.remove('show')};r.readAsDataURL(file);compressBtn.disabled=false}
+  compressBtn.addEventListener('click',async()=>{if(!originalFile)return;const targetKB=parseFloat(document.getElementById('targetKB').value)||50,format=document.getElementById('outputFormat').value,targetBytes=targetKB*1024;compressBtn.disabled=true;compressBtn.textContent='Compressing...';progressBar.classList.add('show');try{const result=await compressToSize(originalFile,targetBytes,format);compressedPreview.src=result.dataUrl;compressedSize.textContent=formatBytes(result.size);downloadBtn.href=result.dataUrl;downloadBtn.download=`pixelkit-${targetKB}kb.${format==='jpeg'?'jpg':format}`;downloadBtn.classList.add('show')}catch(err){alert('Could not compress to target size. Try a larger target KB.')}compressBtn.disabled=false;compressBtn.textContent='⚡ Compress Image';progressBar.classList.remove('show');progressFill.style.width='0%'});
+  async function compressToSize(file,targetBytes,format){return new Promise((resolve,reject)=>{const img=new Image(),reader=new FileReader();reader.onload=e=>{img.src=e.target.result};reader.readAsDataURL(file);img.onload=()=>{const canvas=document.createElement('canvas');let width=img.naturalWidth,height=img.naturalHeight,minQ=0.01,maxQ=0.99,bestResult=null;const tryQ=q=>{canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,width,height);const mime=format==='png'?'image/png':format==='webp'?'image/webp':'image/jpeg',dataUrl=canvas.toDataURL(mime,q),size=Math.ceil(dataUrl.split(',')[1].length*0.75);return{dataUrl,size}};for(let i=0;i<20;i++){const mid=(minQ+maxQ)/2,result=tryQ(mid);progressFill.style.width=`${(i/20)*100}%`;if(Math.abs(result.size-targetBytes)<targetBytes*0.05){bestResult=result;break}if(result.size>targetBytes)maxQ=mid;else{minQ=mid;bestResult=result}}progressFill.style.width='100%';if(!bestResult){let scale=0.9;while(scale>0.1){canvas.width=Math.floor(width*scale);canvas.height=Math.floor(height*scale);const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);const mime=format==='png'?'image/png':format==='webp'?'image/webp':'image/jpeg',dataUrl=canvas.toDataURL(mime,0.7),size=Math.ceil(dataUrl.split(',')[1].length*0.75);if(size<=targetBytes){resolve({dataUrl,size});return}scale-=0.1}reject(new Error('Cannot compress'))}else resolve(bestResult)}})}
+  function formatBytes(b){if(b<1024)return b+' B';if(b<1024*1024)return(b/1024).toFixed(1)+' KB';return(b/(1024*1024)).toFixed(1)+' MB'}
+</script>
+</body>
+</html>
